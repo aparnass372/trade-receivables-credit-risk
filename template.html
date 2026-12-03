@@ -124,7 +124,7 @@ footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
   <div class="tools">
     <input type="search" id="q" placeholder="Search customer or sector" aria-label="Search">
     <select id="fa" aria-label="Filter by decision"><option value="">All decisions</option></select>
-    <select id="ff" aria-label="Filter by alert"><option value="">All alerts</option><option>Over limit</option><option value="Uninsured excess">Uninsured excess (over 25% and $100K)</option><option>No insurance cover</option></select>
+    <select id="ff" aria-label="Filter by alert"><option value="">All alerts</option><option>Over limit</option><option>Cut deferred</option><option value="Uninsured excess">Uninsured excess (over 25% and $100K)</option><option>No insurance cover</option></select>
     <button id="copycsv">Copy decisions CSV</button>
     <button id="dl">Download CSV</button>
   </div>
@@ -171,7 +171,7 @@ function parseCSV(text){
   row.push(f); if (row.some(x => x.trim() !== '')) out.push(row);
   return out;
 }
-const ALIAS = {customer_id:['customer_id','id','customer','account','account_id'],customer_name:['customer_name','name','customer name','account_name'],
+const ALIAS = {customer_id:['customer_id','id','customer','account','account_id','customer_number','account_number'],customer_name:['customer_name','name','customer name','account_name'],
   sector:['sector','industry','segment'],credit_limit:['credit_limit','limit','credit limit'],insured_limit:['insured_limit','insurance_limit','insured','cover'],
   bureau_score:['bureau_score','paydex','score','bureau'],years_in_business:['years_in_business','years','yib'],
   current:['current','not_due','current_amt'],dpd_1_30:['dpd_1_30','1-30','1_30','days_1_30'],dpd_31_60:['dpd_31_60','31-60','31_60','days_31_60'],
@@ -181,8 +181,9 @@ const num = v => { const x = parseFloat(String(v ?? '').replace(/[$,\s]/g,'')); 
 
 function load(text, label){
   const t = parseCSV(text); if (t.length < 2) return say('That file has no data rows.', true);
-  const head = t[0].map(h => h.trim().toLowerCase()); const idx = {};
-  for (const [k, al] of Object.entries(ALIAS)) idx[k] = head.findIndex(h => al.includes(h));
+  const norm = h => String(h).replace(/^\uFEFF/, '').toLowerCase().replace(/[^a-z0-9+]/g, '');
+  const head = t[0].map(norm); const idx = {};
+  for (const [k, al] of Object.entries(ALIAS)) { const an = al.map(norm); idx[k] = head.findIndex(h => an.includes(h)); }
   const miss = REQ.filter(k => idx[k] < 0);
   if (miss.length) return say('Missing required columns: ' + miss.join(', ') + '. Use "Copy template" for the expected layout.', true);
   let skipped = 0; const r = [];
@@ -192,19 +193,23 @@ function load(text, label){
       limit: num(g('credit_limit')), insured: num(g('insured_limit')), bureau: num(g('bureau_score')), years: num(g('years_in_business')),
       b: ['current','dpd_1_30','dpd_31_60','dpd_61_90','dpd_90_plus'].map(k => num(g(k)) || 0) };
     if (!o.id || !(o.limit > 0)){ skipped++; continue; }
-    o.assumed = []; if (!isFinite(o.bureau)){ o.bureau = MODEL.mean.bureau_score; o.assumed.push('bureau score'); }
+    o.assumed = [];
+    if (o.b.some(v => v < 0)){   // unapplied credits: net them against the oldest balances first
+      let credit = -o.b.reduce((t, v) => t + Math.min(0, v), 0); o.b = o.b.map(v => Math.max(0, v));
+      for (let i = 4; i >= 0 && credit > 0; i--){ const use = Math.min(credit, o.b[i]); o.b[i] -= use; credit -= use; }
+      o.assumed.push('credits netted against the oldest balances'); } if (!isFinite(o.bureau)){ o.bureau = MODEL.mean.bureau_score; o.assumed.push('bureau score'); }
     if (!isFinite(o.years)){ o.years = MODEL.mean.years_in_business; o.assumed.push('years in business'); }
     if (!isFinite(o.insured)){ o.insured = 0; o.assumed.push('insured limit (treated as none)'); }
     r.push(o);
   }
   if (!r.length) return say('No usable rows. Each row needs a customer_id and a positive credit_limit.', true);
-  raw = r; shown = 60;
+  r.forEach((o, i) => o.key = i); raw = r; shown = 60;
   say(`${label}: ${r.length.toLocaleString()} customers loaded` + (skipped ? `, ${skipped} rows skipped (no id or limit)` : '') + '.');
   run();
 }
 function say(t, err){ const m = $('msg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); }
 
-function P(){ const v = id => parseFloat($(id).value);
+function P(){ const v = id => { const x = parseFloat($(id).value); return isFinite(x) ? x : parseFloat($(id).defaultValue); };
   return { lgd: v('p_lgd')/100, ind: v('p_ind')/100, mult: v('p_mult') || 1, ig: +$('p_ig').value, iu: v('p_iu')/100, inc: v('p_inc')/100, c1: v('p_c1')/100, c2: v('p_c2')/100 }; }
 
 function score(o, p){
@@ -227,7 +232,9 @@ function score(o, p){
   else if (gn <= p.ig && f.util > p.iu && o.b[2] + o.b[3] === 0){ action = 'Increase'; factor = 1 + p.inc; }
   let newLimit = Math.round(o.limit*factor/1000)*1000;
   if (action.startsWith('Decrease')) newLimit = Math.min(o.limit, Math.max(newLimit, Math.round(o.b[0]/1000)*1000));
+  const deferred = action.startsWith('Decrease') && newLimit >= o.limit;
   const alerts = [];
+  if (deferred) alerts.push('Cut deferred');
   if (open > o.limit) alerts.push('Over limit');
   if (o.insured > 0 && open - o.insured > Math.max(100000, 0.25*open)) alerts.push('Uninsured excess');
   if (o.insured <= 0 && open > 0) alerts.push('No insurance cover');
@@ -238,7 +245,7 @@ function run(){
   const p = P(); rows = raw.map(o => score(o, p));
   const T = rows.reduce((a,r) => (a.open += r.open, a.pd += r.open - r.b[0], a.d90 += r.b[4], a.g += r.elGross, a.n += r.elNet, a), {open:0,pd:0,d90:0,g:0,n:0});
   const watch = rows.filter(r => r.action === 'Decrease (large)' || r.action === 'Order hold');
-  const K = [[money(T.open),'Open receivables'],[pct(T.pd/T.open),'Past due'],[pct(T.d90/T.open),'90+ days past due',1],
+  const K = [[money(T.open),'Open receivables'],[pct(T.open ? T.pd/T.open : 0),'Past due'],[pct(T.open ? T.d90/T.open : 0),'90+ days past due',1],
     [money(T.g),'12-month EL, gross'],[money(T.n),'EL net of insurance',1],[String(watch.length),'Watchlist accounts',1]];
   $('kpis').innerHTML = K.map(k => `<div class="kpi"><b${k[2]?' class="r"':''}>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
   const G = ['1','2','3','4','5','6','7','8','D'].map(g => { const s = rows.filter(r => r.grade === g);
@@ -261,7 +268,7 @@ function view(){
 function table(){
   const v = view();
   $('tb').innerHTML = v.slice(0, shown).map((r,i) => { const red = r.gn >= 7;
-    return `<tr tabindex="0" data-id="${esc(r.id)}"><td><b>${esc(r.name)}</b><br><span class="note">${esc(r.id)} · ${esc(r.sector)}</span></td>
+    return `<tr tabindex="0" data-k="${r.key}"><td><b>${esc(r.name)}</b><br><span class="note">${esc(r.id)} · ${esc(r.sector)}</span></td>
     <td class="g${red?' r':''}">${esc(r.grade)}</td><td class="n">${pct(r.pd)}</td><td class="n">${money(r.open)}</td><td class="n">${pct(r.pastDuePct,0)}</td>
     <td class="n">${pct(r.util,0)}</td><td class="n">${money(r.elNet)}</td><td>${esc(r.action)}</td><td class="n">${money(r.newLimit)}</td>
     <td>${r.alertList.map(a => `<span class="tag${a!=='Over limit'?'':' r'}">${esc(a)}</span>`).join('')}</td></tr>`; }).join('');
@@ -273,17 +280,24 @@ const LBL = { bureau_score:'Bureau score', years_in_business:'Years in business'
 function driverText(r, k, c){
   const val = { bureau_score: r.bureau.toFixed(0), years_in_business: r.years.toFixed(0)+' yrs', pct_past_due: pct(r.pastDuePct,0), pct_over_30: pct(r.over30,0), utilization: pct(r.util,0) }[k];
   const avg = { bureau_score: MODEL.mean.bureau_score.toFixed(0), years_in_business: MODEL.mean.years_in_business.toFixed(0)+' yrs', pct_past_due: pct(MODEL.mean.pct_past_due,0), pct_over_30: pct(MODEL.mean.pct_over_30,1), utilization: pct(MODEL.mean.utilization,0) }[k];
-  return `${LBL[k]} of ${val} vs book average ${avg} ${c > 0 ? 'raises' : 'lowers'} risk.`;
+  return `${LBL[k]} of ${val} vs model benchmark ${avg} ${c > 0 ? 'raises' : 'lowers'} risk.`;
 }
 function memo(r){
   const p = P(); const d = new Date(); const today = d.toLocaleDateString('en-US', {year:'numeric', month:'short', day:'numeric'});
-  const drivers = Object.entries(r.contrib).sort((a,b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0,3);
+  const drivers = Object.entries(r.contrib).filter(([k,c]) => r.grade !== 'D' || c > 0).sort((a,b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, r.grade === 'D' ? 2 : 3);
+  const trigger = r.grade === 'D' ? `<li>Default trigger: ${money(r.b[4])} is 90+ days past due.</li>` : '';
   const cover = r.open > 0 ? r.insuredEad/r.open : 0;
   const steps = { 'Order hold': ['Stop new shipments and release no held orders.','Refer the account to collections with a 10-day demand letter.','File a notice of overdue account with the credit insurer within the policy deadline.','Review for a specific reserve against the 90+ balance.'],
     'Decrease (large)': ['Reduce the limit now and hold orders beyond the new limit.','Request interim financials and an updated bureau report.','Review again within 30 days.'],
     'Decrease (small)': ['Reduce the limit at the next order cycle.','Monitor weekly aging until the grade improves.'],
     'Increase': ['Confirm with current financial statements before release.','Ask the insurer to raise the buyer limit in line with the new credit limit.'],
-    'Maintain': ['No change. Review at the next scheduled cycle.'] }[r.action];
+    'Maintain': ['No change. Review at the next scheduled cycle.'] }[r.action].slice();
+  if (r.alertList.includes('Cut deferred')) steps.unshift(`Cut deferred: the not-yet-due balance of ${money(r.b[0])} already fills the target limit. Hold new orders until it pays down, then apply the cut.`);
+  if (r.insured <= 0){   // no buyer cover: insurer steps do not apply
+    for (let i = steps.length - 1; i >= 0; i--) if (/insurer/i.test(steps[i])) steps.splice(i, 1);
+    if (r.action === 'Order hold') steps.splice(2, 0, 'No insurance cover: the full balance is at risk, so prioritize recovery and security.');
+    else if (r.action === 'Increase') steps.push('Apply for insurer cover before releasing the higher limit.');
+  }
   if (r.alertList.includes('Uninsured excess') && r.action !== 'Order hold') steps.push(`Request extra insurer cover or reduce the ${money(r.open - r.insured)} uninsured excess.`);
   const red = r.gn >= 7;
   return `<p class="note">Credit review memo · ${esc(today)}</p><h3>${esc(r.name)}</h3><p class="note">${esc(r.id)} · ${esc(r.sector)}</p>
@@ -292,12 +306,12 @@ function memo(r){
   <h4>Exposure</h4><ul><li>Open AR ${money(r.open)} against a ${money(r.limit)} limit (${pct(r.util,0)} utilized).</li>
   <li>Aging: current ${money(r.b[0])}, 1-30 ${money(r.b[1])}, 31-60 ${money(r.b[2])}, 61-90 ${money(r.b[3])}, 90+ ${money(r.b[4])}.</li>
   <li>Insurance: buyer limit ${money(r.insured)} covers ${pct(cover,0)} of exposure${r.open>r.insured?`, leaving ${money(r.open - Math.max(r.insured,0))} uninsured`:''}.</li></ul>
-  <h4>Key risk drivers</h4><ul>${drivers.map(([k,c]) => `<li>${esc(driverText(r,k,c))}</li>`).join('')}</ul>
+  <h4>Key risk drivers</h4><ul>${trigger}${drivers.map(([k,c]) => `<li>${esc(driverText(r,k,c))}</li>`).join('')}</ul>
   <h4>Next steps</h4><ul>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
   ${r.assumed.length ? `<p class="note">Not in upload, assumed: ${esc(r.assumed.join(', '))}.</p>` : ''}
   <p class="note">Model output for analyst review. Final decision rests with the credit approver.</p>`;
 }
-function openMemo(id){ const r = rows.find(x => x.id === id); if (!r) return; $('memo').innerHTML = memo(r);
+function openMemo(k){ const r = rows.find(x => x.key === +k); if (!r) return; $('memo').innerHTML = memo(r);
   try { $('dlg').showModal(); } catch(e){ $('dlg').setAttribute('open',''); } }
 
 function csv(){
@@ -322,8 +336,8 @@ $('pol').addEventListener('input', () => run());
 $('more').addEventListener('click', () => { shown += 60; table(); });
 document.querySelector('#tbl thead').addEventListener('click', e => { const k = e.target.closest('th')?.dataset.k; if (!k) return;
   sortD = sortK === k ? -sortD : (k === 'name' || k === 'action' ? 1 : -1); sortK = k; table(); });
-$('tb').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) openMemo(tr.dataset.id); });
-$('tb').addEventListener('keydown', e => { if (e.key === 'Enter'){ const tr = e.target.closest('tr'); if (tr) openMemo(tr.dataset.id); } });
+$('tb').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) openMemo(tr.dataset.k); });
+$('tb').addEventListener('keydown', e => { if (e.key === 'Enter'){ const tr = e.target.closest('tr'); if (tr) openMemo(tr.dataset.k); } });
 $('cls').addEventListener('click', () => $('dlg').close());
 $('cpm').addEventListener('click', e => copy($('memo').innerText, e.currentTarget));
 $('copycsv').addEventListener('click', e => copy(csv(), e.currentTarget));
