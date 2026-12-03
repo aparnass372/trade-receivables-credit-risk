@@ -13,7 +13,7 @@ insurance_policy  trade credit insurance limit approved by the insurer per custo
 
 Usage
 -----
-python src/generate_data.py            # writes data/*.csv and data/trade_ar.db
+python generate_data.py            # writes the CSVs and trade_ar.db
 """
 from __future__ import annotations
 
@@ -27,8 +27,8 @@ SEED = 42
 N_CUSTOMERS = 1500
 START = pd.Timestamp("2024-12-01")
 SNAPSHOT = pd.Timestamp("2026-11-30")
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT
 
 SECTORS = {
     # sector: (share of book, latent-risk shift)
@@ -180,7 +180,7 @@ def main():
     db = DATA / "trade_ar.db"
     db.unlink(missing_ok=True)
     con = sqlite3.connect(db)
-    con.executescript((ROOT / "sql" / "01_schema.sql").read_text())
+    con.executescript((ROOT / "01_schema.sql").read_text())
     cust_out.to_sql("customers", con, if_exists="append", index=False)
     inv.to_sql("invoices", con, if_exists="append", index=False)
     pay.to_sql("payments", con, if_exists="append", index=False)
