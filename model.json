@@ -1,0 +1,19 @@
+{
+ "intercept": -4.289421,
+ "coef": {
+  "bureau_score": -0.007938,
+  "years_in_business": -0.034821,
+  "pct_past_due": 3.901833,
+  "pct_over_30": 4.64375,
+  "utilization": 1.690565
+ },
+ "mean": {
+  "bureau_score": 79.317333,
+  "years_in_business": 20.228667,
+  "pct_past_due": 0.138915,
+  "pct_over_30": 0.012775,
+  "utilization": 0.475876
+ },
+ "horizon_months": 6,
+ "trained_on": "1500 customers, 53 defaults; cross-validated AUC 0.86"
+}

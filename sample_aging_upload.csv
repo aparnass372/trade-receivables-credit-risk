@@ -1,0 +1,251 @@
+customer_id,customer_name,sector,credit_limit,insured_limit,bureau_score,years_in_business,current,dpd_1_30,dpd_31_60,dpd_61_90,dpd_90_plus
+C0302,Harbor Retail Group LP,Retail,4890000,2175000,78,30,4978084,0,0,0,0
+C0607,Elm Networks LLC,Telecom,5000000,3315000,88,46,4938093,0,0,0,0
+C0386,Bluewater Trading Inc,Wholesale Distribution,5000000,2355000,75,10,2924676,697191,0,0,0
+C1498,Crescent Data Labs LLC,Software & IT Services,3720000,1405000,77,16,3046670,521598,0,0,0
+C0534,Lakeshore Data Labs Corp,Software & IT Services,5000000,1665000,72,10,2805765,242855,0,0,0
+C0800,Vantage Trading Inc,Wholesale Distribution,2270000,1215000,78,14,2720921,0,0,0,0
+C1473,Northgate Logistics Corp,Wholesale Distribution,3070000,1660000,70,6,1592172,950380,0,0,0
+C0915,Stonebridge Home Goods Corp,Retail,5000000,2765000,86,34,2495390,0,0,0,0
+C1183,Quarry Communications Inc,Telecom,5000000,450000,55,9,2034888,417334,0,0,0
+C1219,Oakridge Energy LLC,Energy & Gas,3890000,1410000,67,2,2161131,265623,0,0,0
+C1235,Coastal Networks LLC,Telecom,3010000,1150000,68,18,2413448,0,0,0,0
+C1010,Elm Electronics LLC,Retail,2110000,1170000,73,2,1716988,680891,0,0,0
+C0468,Tidewater Technologies LP,Software & IT Services,5000000,2250000,76,18,2346550,0,0,0,0
+C0086,Clearwater Diagnostics Inc,Healthcare,4280000,2405000,70,7,2117173,0,0,0,0
+C0636,Crescent Power Services LP,Energy & Gas,2285000,610000,70,69,1969263,0,0,0,0
+C0032,Sterling Connect LP,Telecom,5000000,2490000,67,36,1294613,674207,0,0,0
+C1318,Summit Cloud LLC,Software & IT Services,3425000,2355000,100,37,1963379,0,0,0,0
+C1379,Granite Development Inc,Construction & Builders,3210000,145000,50,10,1304382,566842,90195,0,0
+C1324,Vantage Software Corp,Software & IT Services,3635000,2130000,81,15,1778350,116152,0,0,0
+C0516,Cedar Networks LLC,Telecom,2390000,1370000,90,14,1880038,0,0,0,0
+C0066,Meridian Communications Corp,Telecom,3230000,2160000,91,10,1541298,338195,0,0,0
+C1035,Elm Development LP,Construction & Builders,4660000,2285000,65,47,1673036,180950,0,0,0
+C0276,Bluewater Development LP,Construction & Builders,2320000,1095000,77,12,793496,1047254,0,0,0
+C1491,Clearwater Trading Corp,Wholesale Distribution,5000000,3770000,83,18,1592219,227471,0,0,0
+C0841,Frontier Health Inc,Healthcare,2170000,795000,67,5,787734,678444,304276,0,0
+C1015,Union Electronics LLC,Retail,1760000,1000000,66,18,1752216,0,0,0,0
+C0842,Northgate Trading LP,Wholesale Distribution,3655000,1885000,82,6,799582,782441,0,0,0
+C0650,Liberty Care Partners Corp,Healthcare,2880000,2075000,96,15,1563825,0,0,0,0
+C1009,Copperline Technologies Inc,Software & IT Services,4245000,3425000,81,44,1145800,375570,0,0,0
+C1017,Crescent Cloud Inc,Software & IT Services,3825000,2770000,100,6,1476623,0,0,0,0
+C0779,Redline Development Corp,Construction & Builders,3620000,980000,61,7,696760,770643,0,0,0
+C1229,Bluewater Wholesale LLC,Wholesale Distribution,3610000,980000,74,34,1393893,0,0,0,0
+C0917,Tidewater Outlets LP,Retail,2230000,445000,56,6,1257736,89156,0,0,0
+C0924,Tidewater Health LP,Healthcare,4355000,2695000,82,20,1163988,171681,0,0,0
+C0596,Meridian Telecom LLC,Telecom,2200000,865000,69,20,1082059,246255,0,0,0
+C0312,Mosaic Energy LP,Energy & Gas,2605000,2015000,84,17,1325713,0,0,0,0
+C1145,Prairie Wireless Corp,Telecom,4430000,1130000,73,24,1321061,0,0,0,0
+C1392,Tidewater Telecom Corp,Telecom,5000000,2325000,72,15,1117000,195675,0,0,0
+C0227,Copperline Distribution Corp,Wholesale Distribution,2325000,1345000,82,72,1312048,0,0,0,0
+C0769,Prairie Networks Inc,Telecom,2430000,660000,79,9,1291059,0,0,0,0
+C0726,Crescent Home Goods Inc,Retail,850000,480000,65,5,243501,1025992,0,0,0
+C0765,Mosaic Diagnostics Corp,Healthcare,3140000,1530000,71,7,0,0,0,0,1246433
+C0437,Pioneer Homes LLC,Construction & Builders,5000000,2990000,76,23,905889,340138,0,0,0
+C1057,Redline Distribution LP,Wholesale Distribution,5000000,1710000,77,6,520451,701389,0,0,0
+C1429,Highpoint Development LLC,Construction & Builders,5000000,2365000,72,25,1208880,0,0,0,0
+C1221,Meridian Diagnostics LLC,Healthcare,1395000,370000,77,15,1198705,0,0,0,0
+C1405,Union Diagnostics Corp,Healthcare,1700000,1500000,100,19,1187033,0,0,0,0
+C1157,Bayside Health Inc,Healthcare,5000000,3745000,90,37,1171070,0,0,0,0
+C0222,Oakridge Development LP,Construction & Builders,1630000,680000,73,40,1159379,0,0,0,0
+C0239,Sterling Distribution Inc,Wholesale Distribution,1190000,905000,87,41,1147288,0,0,0,0
+C0767,Sterling Homes LLC,Construction & Builders,4385000,0,44,24,466208,651017,0,0,0
+C0205,Falcon Care Partners LP,Healthcare,3570000,2955000,88,13,1098325,0,0,0,0
+C0348,Stonebridge Cloud LP,Software & IT Services,4790000,3370000,89,26,1097513,0,0,0,0
+C0682,Keystone Builders Corp,Construction & Builders,1410000,1000000,83,44,1043406,0,0,0,0
+C0051,Bluewater Cloud LP,Software & IT Services,2725000,1390000,91,8,1038388,0,0,0,0
+C0204,Atlas Supply Co Inc,Wholesale Distribution,930000,580000,83,20,1035744,0,0,0,0
+C0247,Beacon Supply Co Inc,Wholesale Distribution,2160000,1020000,69,24,900136,114931,0,0,0
+C0411,Cedar Development LP,Construction & Builders,1260000,750000,85,10,971640,0,0,0,0
+C0941,Meridian Stores Inc,Retail,1280000,480000,78,16,910981,58444,0,0,0
+C0770,Liberty Systems LP,Software & IT Services,770000,565000,99,21,955340,0,0,0,0
+C0796,Bayside Supply Co Corp,Wholesale Distribution,1865000,1180000,87,9,872996,72967,0,0,0
+C1269,Liberty Retail Group Corp,Retail,3800000,3150000,92,12,942100,0,0,0,0
+C1401,Crescent Supply Co LLC,Wholesale Distribution,1105000,730000,93,24,924205,0,0,0,0
+C1300,Crescent Midstream LLC,Energy & Gas,1875000,880000,70,14,772222,141470,0,0,0
+C0321,Bluewater Logistics LLC,Wholesale Distribution,2005000,1645000,85,18,908601,0,0,0,0
+C0193,Atlas Technologies Inc,Software & IT Services,2170000,1100000,90,6,900101,0,0,0,0
+C0084,Ironwood Stores Inc,Retail,2040000,1805000,87,18,898346,0,0,0,0
+C0330,Riverbend Technologies Corp,Software & IT Services,1540000,1265000,96,55,686333,195652,0,0,0
+C0872,Meridian Midstream Inc,Energy & Gas,1020000,595000,74,29,873334,0,0,0,0
+C0998,Clearwater Distribution LP,Wholesale Distribution,2865000,1505000,95,19,840402,0,0,0,0
+C0007,Oakridge Data Labs Corp,Software & IT Services,1030000,835000,93,28,828128,0,0,0,0
+C0071,Silverline Electronics Inc,Retail,1755000,500000,61,8,595885,204901,0,0,0
+C0899,Elm Logistics Corp,Wholesale Distribution,1190000,640000,72,24,614155,175895,0,0,0
+C0727,Crescent Communications Corp,Telecom,1270000,1090000,92,11,789419,0,0,0,0
+C0773,Apex Homes LP,Construction & Builders,2250000,1050000,66,15,784836,0,0,0,0
+C0561,Beacon Retail Group LLC,Retail,1150000,620000,65,18,520082,225612,0,0,0
+C0976,Atlas Supply Co Corp,Wholesale Distribution,1030000,760000,83,45,631799,103645,0,0,0
+C0185,Atlas Wholesale Inc,Wholesale Distribution,3675000,270000,62,11,441870,280125,0,0,0
+C1295,Riverbend Data Labs LP,Software & IT Services,835000,490000,90,32,721828,0,0,0,0
+C0963,Riverbend Homes LP,Construction & Builders,650000,170000,63,50,578956,122633,0,0,0
+C1450,Pioneer Homes Inc,Construction & Builders,665000,175000,64,47,631863,68629,0,0,0
+C0199,Summit Homes LLC,Construction & Builders,545000,385000,86,14,685654,0,0,0,0
+C0694,Oakridge Systems Inc,Software & IT Services,1530000,1280000,87,11,684909,0,0,0,0
+C0004,Copperline Midstream Inc,Energy & Gas,945000,695000,82,26,684828,0,0,0,0
+C0961,Crescent Communications Inc,Telecom,2210000,1940000,89,7,672569,0,0,0,0
+C1446,Cobalt Clinics Corp,Healthcare,1275000,675000,89,20,409425,235209,0,0,0
+C0298,Liberty Systems Corp,Software & IT Services,820000,460000,90,18,392353,251613,0,0,0
+C0999,Crescent Networks Inc,Telecom,5000000,2535000,68,4,642543,0,0,0,0
+C1283,Meridian Home Goods LP,Retail,910000,0,49,12,517588,114315,0,0,0
+C0690,Beacon Electronics Inc,Retail,655000,210000,76,36,458551,171757,0,0,0
+C0705,Cobalt Trading LLC,Wholesale Distribution,2220000,1785000,80,20,477039,152913,0,0,0
+C1084,Bayside Builders Corp,Construction & Builders,1230000,355000,62,9,477769,149359,0,0,0
+C1423,Granite Energy Inc,Energy & Gas,1970000,845000,76,4,626961,0,0,0,0
+C0274,Pioneer Communications Inc,Telecom,1015000,730000,100,42,621195,0,0,0,0
+C1398,Falcon Construction LP,Construction & Builders,800000,205000,76,35,375654,205677,36991,0,0
+C1011,Crescent Trading LP,Wholesale Distribution,1735000,1505000,81,24,606935,0,0,0,0
+C0256,Coastal Fuels Inc,Energy & Gas,1045000,480000,77,5,409120,196202,0,0,0
+C1089,Keystone Clinics LP,Healthcare,1320000,700000,74,20,592831,0,0,0,0
+C0210,Stonebridge Clinics Inc,Healthcare,5000000,3445000,83,16,0,572736,0,0,0
+C0203,Summit Wholesale Inc,Wholesale Distribution,1015000,540000,81,24,572006,0,0,0,0
+C0135,Quarry Contracting Inc,Construction & Builders,1400000,1250000,96,26,557010,0,0,0,0
+C0840,Atlas Energy Corp,Energy & Gas,1120000,385000,68,50,415337,135348,0,0,0
+C0439,Cobalt Midstream Inc,Energy & Gas,5000000,2465000,74,15,548114,0,0,0,0
+C1143,Sterling Data Labs Inc,Software & IT Services,1240000,660000,88,11,547321,0,0,0,0
+C1443,Copperline Networks LLC,Telecom,1450000,755000,78,22,437961,105471,0,0,0
+C0366,Horizon Distribution Inc,Wholesale Distribution,1030000,585000,84,37,534422,0,0,0,0
+C1007,Ironwood Logistics LP,Wholesale Distribution,1120000,575000,81,14,529727,0,0,0,0
+C1091,Falcon Communications Inc,Telecom,2390000,825000,75,75,522751,0,0,0,0
+C1386,Prairie Gas Partners Corp,Energy & Gas,560000,345000,80,18,515116,0,0,0,0
+C1310,Evergreen Distribution Corp,Wholesale Distribution,1895000,1100000,78,24,348027,156338,0,0,0
+C1172,Evergreen Supply Co LLC,Wholesale Distribution,2220000,1200000,85,8,503199,0,0,0,0
+C0100,Crescent Telecom Inc,Telecom,745000,300000,76,37,461798,40962,0,0,0
+C1158,Frontier Supply Co Corp,Wholesale Distribution,1375000,965000,81,27,163731,328447,0,0,0
+C0198,Vantage Medical Supply Corp,Healthcare,750000,385000,75,22,434560,52769,0,0,0
+C0109,Quarry Logistics LLC,Wholesale Distribution,1050000,505000,69,14,466797,0,0,0,0
+C0364,Keystone Diagnostics LP,Healthcare,585000,345000,87,17,465625,0,0,0,0
+C0383,Meridian Retail Group LLC,Retail,685000,530000,86,63,464810,0,0,0,0
+C0255,Northgate Electronics LLC,Retail,1110000,975000,86,39,463317,0,0,0,0
+C0390,Elm Home Goods LP,Retail,1805000,695000,73,12,333994,124307,0,0,0
+C1200,Oakridge Retail Group LLC,Retail,855000,235000,63,3,262392,145041,50706,0,0
+C0810,Crescent Connect Inc,Telecom,4735000,2630000,85,12,450551,0,0,0,0
+C0763,Westfield Wholesale Corp,Wholesale Distribution,1155000,640000,96,3,377878,71236,0,0,0
+C0192,Crescent Connect LP,Telecom,1010000,540000,69,12,446688,0,0,0,0
+C0124,Summit Telecom LP,Telecom,1060000,565000,66,3,438766,0,0,0,0
+C1336,Meridian Development LLC,Construction & Builders,1675000,1160000,91,4,436956,0,0,0,0
+C0082,Meridian Development LP,Construction & Builders,1175000,795000,94,49,390467,39989,0,0,0
+C0875,Copperline Midstream LP,Energy & Gas,1450000,660000,78,17,425871,0,0,0,0
+C0604,Coastal Trading LLC,Wholesale Distribution,945000,655000,94,38,424617,0,0,0,0
+C1396,Apex Supply Co LP,Wholesale Distribution,1025000,730000,86,49,384730,33118,0,0,0
+C1100,Westfield Homes LP,Construction & Builders,1310000,680000,67,21,274749,139971,0,0,0
+C0977,Harbor Technologies LP,Software & IT Services,1120000,785000,100,12,344379,58154,0,0,0
+C0114,Cedar Systems Corp,Software & IT Services,1065000,565000,100,19,401704,0,0,0,0
+C0860,Westfield Cloud Inc,Software & IT Services,280000,170000,81,23,305986,94269,0,0,0
+C0742,Silverline Trading Corp,Wholesale Distribution,975000,440000,73,24,318669,74261,0,0,0
+C0598,Atlas Development Inc,Construction & Builders,1610000,0,48,22,0,0,0,0,392076
+C1001,Atlas Power Services LP,Energy & Gas,1140000,590000,74,4,0,0,0,155301,232105
+C0993,Keystone Contracting LP,Construction & Builders,585000,0,45,8,286203,97301,0,0,0
+C0313,Oakridge Trading LP,Wholesale Distribution,785000,140000,61,22,382341,0,0,0,0
+C0271,Keystone Supply Co Inc,Wholesale Distribution,1055000,325000,69,30,167127,214427,0,0,0
+C0104,Granite Data Labs LLC,Software & IT Services,615000,425000,88,15,359733,17383,0,0,0
+C1263,Highpoint Supply Co LLC,Wholesale Distribution,700000,385000,78,17,317948,58775,0,0,0
+C0723,Meridian Communications LP,Telecom,675000,390000,87,40,376186,0,0,0,0
+C1058,Elm Energy Inc,Energy & Gas,1100000,505000,77,14,375806,0,0,0,0
+C0583,Horizon Construction LLC,Construction & Builders,1020000,915000,95,32,374270,0,0,0,0
+C0582,Vantage Stores LP,Retail,700000,455000,81,15,158823,214765,0,0,0
+C1137,Silverline Fuels Corp,Energy & Gas,1355000,345000,73,32,372855,0,0,0,0
+C0874,Elm Telecom LLC,Telecom,645000,300000,77,29,372221,0,0,0,0
+C1038,Union Stores Inc,Retail,990000,885000,85,9,368508,0,0,0,0
+C0839,Riverbend Contracting Corp,Construction & Builders,735000,275000,69,12,365607,0,0,0,0
+C0425,Harbor Wireless LLC,Telecom,610000,295000,77,41,361026,0,0,0,0
+C0474,Mosaic Medical Supply LP,Healthcare,3380000,2220000,100,15,355202,0,0,0,0
+C0955,Coastal Communications LP,Telecom,2355000,1965000,87,13,186197,168606,0,0,0
+C1111,Falcon Supply Co Corp,Wholesale Distribution,1485000,415000,75,22,353831,0,0,0,0
+C0152,Mosaic Systems Corp,Software & IT Services,1025000,575000,73,33,348505,0,0,0,0
+C0387,Union Data Labs Inc,Software & IT Services,1385000,750000,73,11,146635,200817,0,0,0
+C1301,Atlas Outlets Corp,Retail,740000,410000,83,6,335653,0,0,0,0
+C0341,Crescent Electronics Corp,Retail,1745000,1225000,88,15,330708,0,0,0,0
+C0161,Northgate Home Goods LLC,Retail,570000,245000,72,33,240845,88900,0,0,0
+C1072,Sterling Power Services Corp,Energy & Gas,530000,190000,74,5,281195,46700,0,0,0
+C1177,Liberty Construction Inc,Construction & Builders,1100000,495000,72,23,327253,0,0,0,0
+C1375,Falcon Distribution LP,Wholesale Distribution,610000,175000,63,47,248998,77072,0,0,0
+C0575,Horizon Networks LLC,Telecom,725000,550000,86,28,282712,30198,0,0,0
+C0527,Meridian Connect Inc,Telecom,370000,135000,76,19,308970,0,0,0,0
+C0088,Summit Systems Corp,Software & IT Services,290000,160000,79,58,300555,0,0,0,0
+C0590,Stonebridge Wholesale Inc,Wholesale Distribution,280000,80000,79,15,275525,24561,0,0,0
+C1411,Lakeshore Development Corp,Construction & Builders,540000,280000,79,6,288350,0,0,0,0
+C1210,Bayside Stores LP,Retail,1590000,500000,79,8,284774,0,0,0,0
+C1419,Bayside Distribution Corp,Wholesale Distribution,880000,445000,99,69,242898,32489,0,0,0
+C0398,Summit Wholesale LP,Wholesale Distribution,900000,365000,72,25,161937,108794,0,0,0
+C1085,Evergreen Communications LLC,Telecom,1435000,435000,75,22,268900,0,0,0,0
+C0768,Summit Wireless LP,Telecom,645000,470000,100,50,210411,57817,0,0,0
+C0648,Cedar Home Goods LLC,Retail,820000,420000,70,10,165183,101030,0,0,0
+C0005,Keystone Wireless LP,Telecom,805000,475000,75,20,67601,116263,0,0,81538
+C0948,Clearwater Health Inc,Healthcare,445000,365000,90,16,233404,30986,0,0,0
+C0141,Cedar Data Labs Inc,Software & IT Services,545000,415000,94,22,0,0,0,0,255287
+C1081,Beacon Logistics LP,Wholesale Distribution,995000,270000,71,5,174127,40874,39995,0,0
+C0449,Ironwood Wholesale LLC,Wholesale Distribution,2370000,1800000,87,16,250339,0,0,0,0
+C0838,Liberty Contracting LP,Construction & Builders,500000,255000,73,31,188079,58366,0,0,0
+C0458,Union Supply Co LP,Wholesale Distribution,275000,245000,100,55,221552,21775,0,0,0
+C0913,Copperline Networks Inc,Telecom,425000,220000,97,27,216791,21920,0,0,0
+C0805,Atlas Telecom Inc,Telecom,495000,440000,86,5,235120,0,0,0,0
+C0834,Frontier Systems Inc,Software & IT Services,1555000,795000,100,7,233113,0,0,0,0
+C0662,Silverline Communications LLC,Telecom,585000,465000,80,2,176898,51841,0,0,0
+C0409,Union Home Goods LP,Retail,1040000,805000,95,29,226554,0,0,0,0
+C0277,Stonebridge Builders LP,Construction & Builders,630000,500000,86,19,224901,0,0,0,0
+C1284,Prairie Electronics Inc,Retail,435000,370000,91,5,133109,84899,0,0,0
+C1314,Bayside Wholesale Inc,Wholesale Distribution,600000,335000,84,5,209981,0,0,0,0
+C1291,Northgate Care Partners Corp,Healthcare,450000,10000,62,2,104884,78274,16914,0,0
+C0599,Liberty Wholesale Corp,Wholesale Distribution,410000,225000,74,73,197627,0,0,0,0
+C1142,Mosaic Communications Inc,Telecom,840000,425000,76,3,197451,0,0,0,0
+C1287,Oakridge Networks Inc,Telecom,525000,285000,78,34,30918,166394,0,0,0
+C0325,Clearwater Outlets Inc,Retail,370000,95000,71,4,147884,47984,0,0,0
+C0296,Summit Energy LP,Energy & Gas,380000,205000,87,12,190861,0,0,0,0
+C0144,Vantage Contracting Inc,Construction & Builders,745000,405000,82,11,186545,0,0,0,0
+C1217,Summit Software Inc,Software & IT Services,350000,165000,73,25,172623,12961,0,0,0
+C0164,Bayside Connect Corp,Telecom,1265000,595000,74,53,91547,88921,0,0,0
+C0175,Riverbend Networks LP,Telecom,3020000,2505000,94,29,178648,0,0,0,0
+C0371,Elm Wireless LP,Telecom,520000,355000,90,6,169363,9269,0,0,0
+C0452,Stonebridge Logistics Inc,Wholesale Distribution,480000,190000,77,35,130979,41168,0,0,0
+C0148,Bayside Trading LP,Wholesale Distribution,175000,110000,95,8,162513,9194,0,0,0
+C0062,Sterling Systems LP,Software & IT Services,530000,385000,83,13,169771,0,0,0,0
+C1191,Pioneer Development Corp,Construction & Builders,185000,130000,82,4,154435,0,0,0,0
+C0623,Oakridge Retail Group Corp,Retail,380000,280000,82,5,153073,0,0,0,0
+C1439,Atlas Power Services Corp,Energy & Gas,610000,425000,98,17,148467,0,0,0,0
+C0930,Union Software LLC,Software & IT Services,835000,400000,71,24,147623,0,0,0,0
+C0734,Horizon Distribution LP,Wholesale Distribution,760000,610000,82,8,40064,105544,0,0,0
+C0154,Coastal Wholesale LLC,Wholesale Distribution,775000,440000,80,45,96126,48410,0,0,0
+C0900,Silverline Development Corp,Construction & Builders,545000,320000,85,8,141023,0,0,0,0
+C1147,Atlas Midstream LLC,Energy & Gas,365000,200000,86,8,140230,0,0,0,0
+C0778,Mosaic Diagnostics LP,Healthcare,1350000,1110000,99,13,136185,0,0,0,0
+C0002,Lakeshore Clinics Corp,Healthcare,530000,275000,77,35,134237,0,0,0,0
+C1162,Meridian Electronics Corp,Retail,410000,135000,75,25,80424,52691,0,0,0
+C0070,Beacon Development LLC,Construction & Builders,185000,65000,67,15,102937,29788,0,0,0
+C1026,Falcon Clinics LP,Healthcare,415000,215000,75,23,105004,27424,0,0,0
+C1178,Westfield Care Partners LLC,Healthcare,485000,340000,83,9,129463,0,0,0,0
+C0326,Bluewater Diagnostics Inc,Healthcare,285000,205000,98,10,103569,17400,0,0,0
+C0191,Sterling Midstream Inc,Energy & Gas,1575000,860000,80,6,120492,0,0,0,0
+C0578,Redline Stores Corp,Retail,295000,255000,80,28,120147,0,0,0,0
+C0499,Keystone Homes LP,Construction & Builders,390000,135000,73,15,23206,95561,0,0,0
+C0823,Tidewater Outlets LLC,Retail,315000,240000,81,5,65497,50619,0,0,0
+C0906,Keystone Midstream Corp,Energy & Gas,200000,155000,82,12,109770,0,0,0,0
+C0809,Meridian Cloud Inc,Software & IT Services,945000,480000,94,51,107526,0,0,0,0
+C0918,Evergreen Diagnostics LP,Healthcare,185000,140000,94,29,80843,26604,0,0,0
+C1329,Cobalt Development Inc,Construction & Builders,390000,260000,91,15,87275,16376,0,0,0
+C1313,Mosaic Supply Co LLC,Wholesale Distribution,245000,45000,64,13,82987,19280,0,0,0
+C0361,Clearwater Retail Group LP,Retail,625000,455000,93,31,101326,0,0,0,0
+C1127,Liberty Development Inc,Construction & Builders,370000,145000,65,14,53712,44598,0,0,0
+C0489,Prairie Development LLC,Construction & Builders,410000,150000,76,21,0,0,0,0,95827
+C0327,Liberty Home Goods Inc,Retail,150000,90000,93,5,72423,20472,0,0,0
+C1273,Frontier Midstream Inc,Energy & Gas,365000,210000,81,12,92651,0,0,0,0
+C1264,Summit Power Services LLC,Energy & Gas,470000,245000,83,38,90661,0,0,0,0
+C0482,Bluewater Contracting LLC,Construction & Builders,980000,880000,80,18,84691,0,0,0,0
+C1377,Beacon Stores Corp,Retail,185000,115000,86,21,82149,0,0,0,0
+C0652,Elm Midstream Inc,Energy & Gas,230000,145000,86,53,81940,0,0,0,0
+C0908,Atlas Care Partners LP,Healthcare,250000,130000,79,26,76728,0,0,0,0
+C1253,Union Systems LP,Software & IT Services,555000,200000,77,2,75126,0,0,0,0
+C0369,Horizon Stores Inc,Retail,160000,85000,87,13,73535,0,0,0,0
+C1309,Bayside Gas Partners LLC,Energy & Gas,170000,45000,52,38,31664,32099,9087,0,0
+C0017,Sterling Electronics LP,Retail,440000,290000,90,23,56576,16196,0,0,0
+C1334,Stonebridge Connect LLC,Telecom,345000,290000,99,19,72608,0,0,0,0
+C0919,Atlas Builders LP,Construction & Builders,300000,0,47,18,0,0,0,0,70942
+C1437,Union Supply Co Inc,Wholesale Distribution,305000,185000,91,36,57573,0,0,0,0
+C0236,Falcon Logistics LP,Wholesale Distribution,125000,110000,82,11,45677,0,0,0,0
+C0337,Horizon Contracting LLC,Construction & Builders,675000,315000,72,34,42416,0,0,0,0
+C0541,Silverline Retail Group Inc,Retail,295000,220000,100,13,42125,0,0,0,0
+C0526,Copperline Retail Group Corp,Retail,185000,75000,76,30,37156,0,0,0,0
+C0736,Apex Care Partners LP,Healthcare,185000,95000,77,20,36246,0,0,0,0
+C0851,Liberty Diagnostics LP,Healthcare,55000,35000,100,24,31442,4411,0,0,0
+C1222,Cedar Builders LLC,Construction & Builders,235000,40000,64,20,0,0,0,18395,0
+C0352,Vantage Gas Partners Inc,Energy & Gas,100000,80000,100,25,12385,0,0,0,0

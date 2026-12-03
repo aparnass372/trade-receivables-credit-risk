@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Credit Review Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a credit committee's working desk, clinical and decisive.
+   IDEA: the quarterly review packet: book summary, graded ledger, signed memo.
+   PICTURE: the live tool itself; exposure-by-grade bars with a vermilion default mass.
+   COLOUR and TYPE: white, ink, vermilion #ff4a1c for risk only; Sofia Sans Condensed + Instrument Sans.
+   LAYOUT: title + upload strip, KPI ruled row, chart + actions, ledger table, memo drawer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#0b0b10,#f3efec);--mut:light-dark(#5f5f66,#a89f99);
+--line:light-dark(#e4e4e7,#2c2420);--soft:light-dark(#f5f5f4,#1d1613);--red:light-dark(#e63d10,#ff6a3d);--bar:light-dark(#0b0b10,#e9e3df)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1,h2{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:26px;margin-bottom:12px}
+.sub{color:var(--mut);max-width:70ch;margin:10px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.drop{border:1.5px dashed var(--mut);border-radius:10px;padding:16px;display:grid;gap:10px;background:var(--soft)}
+.drop.on{border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn,select,input[type=number],input[type=search]{font:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+button,.btn{cursor:pointer;font-weight:600;display:inline-flex;align-items:center}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+.msg{font-size:14px}.msg.err{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.kpi{padding:14px 12px 14px 0}.kpi b{display:block;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.1;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mut)}.kpi b.r{color:var(--red)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;margin-top:28px}
+.bars{display:grid;gap:7px}.br{display:grid;grid-template-columns:2.6em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.br .t{height:22px;background:var(--soft);border-radius:0 4px 4px 0}.br .f{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.br .f.r{background:var(--red)}.br .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{display:grid;gap:0}.act{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.act .n,.act .m{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;background:var(--bar)}
+details.pol{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+details.pol summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:6px 0 16px}
+.pg label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tools input[type=search]{flex:1 1 220px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mut);border-bottom:2px solid var(--ink);padding:8px;white-space:nowrap;cursor:pointer;user-select:none}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);margin:1px 3px 1px 0;white-space:nowrap}
+.tag.r{border-color:var(--red);color:var(--red)}
+.g{font-weight:600}.g.r{color:var(--red)}
+.more{margin-top:10px}
+dialog{border:0;padding:0;max-width:760px;width:calc(100% - 24px);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,8,6,.55)}
+.memo{padding:24px 26px}.memo h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:30px;margin:0 0 2px;line-height:1.05}
+.memo h4{margin:18px 0 6px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.memo p,.memo li{margin:4px 0;font-size:15px}.memo ul{padding-left:20px;margin:4px 0}
+.rec{margin-top:12px;padding:12px 14px;border-left:4px solid var(--ink);background:var(--soft);font-weight:600}
+.rec.r{border-color:var(--red)}
+.mf{display:flex;gap:8px;justify-content:flex-end;padding:14px 26px;border-top:1px solid var(--line);flex-wrap:wrap}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.memo{padding:18px}}
+@media(prefers-reduced-motion:no-preference){.br .f{transition:width .5s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1>Trade Credit Review Desk</h1>
+      <p class="sub">Upload an AR aging export. Every customer gets a risk grade, a 12-month default probability, expected loss net of credit insurance, a limit decision under your policy, and a credit memo ready for file.</p>
+    </div>
+    <div class="drop" id="drop">
+      <div class="row">
+        <label class="btn" for="file">Upload aging CSV</label>
+        <input id="file" type="file" accept=".csv,text/csv" hidden>
+        <button id="sample">Reload sample book</button>
+        <button id="tpl">Copy template</button>
+      </div>
+      <div class="msg" id="msg"></div>
+      <div class="note">Or drop a CSV here. Files are read in your browser and never leave it.</div>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <section>
+      <h2 id="gh">Exposure by risk grade</h2>
+      <div class="bars" id="bars"></div>
+      <p class="note">Bar = open AR. Label = average 12-month PD. D = any balance 90+ days past due.</p>
+    </section>
+    <section>
+      <h2>Limit decisions</h2>
+      <div class="acts" id="acts"></div>
+    </section>
+  </div>
+
+  <details class="pol" id="pol">
+    <summary>Credit policy settings (changes re-run every decision)</summary>
+    <div class="pg">
+      <label>LGD, unsecured trade claim (%)<input type="number" id="p_lgd" value="60" min="0" max="100" step="5"></label>
+      <label>Insurance indemnity (%)<input type="number" id="p_ind" value="90" min="0" max="100" step="5"></label>
+      <label>PD stress multiplier (x)<input type="number" id="p_mult" value="1" min="0.5" max="5" step="0.25"></label>
+      <label>Increase if grade at or better than<select id="p_ig"><option>2</option><option selected>3</option><option>4</option></select></label>
+      <label>…and utilization above (%)<input type="number" id="p_iu" value="75" min="0" max="150" step="5"></label>
+      <label>Increase size (%)<input type="number" id="p_inc" value="25" min="0" max="100" step="5"></label>
+      <label>Small cut, grade 6 (%)<input type="number" id="p_c1" value="25" min="0" max="100" step="5"></label>
+      <label>Large cut, grade 7-8 or 61-90 DPD (%)<input type="number" id="p_c2" value="50" min="0" max="100" step="5"></label>
+    </div>
+  </details>
+
+  <h2 style="margin-top:34px">Customer ledger</h2>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search customer or sector" aria-label="Search">
+    <select id="fa" aria-label="Filter by decision"><option value="">All decisions</option></select>
+    <select id="ff" aria-label="Filter by alert"><option value="">All alerts</option><option>Over limit</option><option value="Uninsured excess">Uninsured excess (over 25% and $100K)</option><option>No insurance cover</option></select>
+    <button id="copycsv">Copy decisions CSV</button>
+    <button id="dl">Download CSV</button>
+  </div>
+  <div class="scroll"><table class="stack" id="tbl">
+    <thead><tr>
+      <th data-k="name">Customer</th><th data-k="grade">Grade</th><th class="n" data-k="pd">PD 12m</th>
+      <th class="n" data-k="open">Open AR</th><th class="n" data-k="pastDuePct">Past due</th><th class="n" data-k="util">Utilization</th>
+      <th class="n" data-k="elNet">EL net</th><th data-k="action">Decision</th><th class="n" data-k="newLimit">New limit</th><th data-k="alerts">Alerts</th>
+    </tr></thead><tbody id="tb"></tbody></table></div>
+  <button class="more" id="more">Show more</button>
+  <p class="note" id="cnt"></p>
+</main>
+
+<footer class="band">
+  <p><b>Model.</b> Logistic regression on five fields found in any AR aging export: bureau score, years in business, past-due share, share over 30 days, and limit utilization. Trained on a synthetic book of 1,500 customers and about 150,000 invoices (cross-validated AUC 0.86). The sample book is synthetic. Before using it on a real book, recalibrate the model on your own default history. Decisions support an analyst and do not replace one.</p>
+  <p>Required columns: customer_id, customer_name, credit_limit, current, dpd_1_30, dpd_31_60, dpd_61_90, dpd_90_plus. Optional: sector, insured_limit, bureau_score (1-100), years_in_business. Missing optional fields default to portfolio averages and are flagged in the memo.</p>
+  <p>Built by Aparna S. · <a href="https://github.com/aparnass372" style="color:inherit">github.com/aparnass372</a></p>
+</footer>
+
+<dialog id="dlg"><div class="memo" id="memo"></div>
+  <div class="mf"><button id="cpm">Copy memo</button><button class="pri" id="cls">Close</button></div></dialog>
+
+<script>
+{
+const MODEL = {"intercept":-4.289421,"coef":{"bureau_score":-0.007938,"years_in_business":-0.034821,"pct_past_due":3.901833,"pct_over_30":4.64375,"utilization":1.690565},"mean":{"bureau_score":79.317333,"years_in_business":20.228667,"pct_past_due":0.138915,"pct_over_30":0.012775,"utilization":0.475876},"horizon_months":6,"trained_on":"1500 customers, 53 defaults; cross-validated AUC 0.86"};
+const SAMPLE = "customer_id,customer_name,sector,credit_limit,insured_limit,bureau_score,years_in_business,current,dpd_1_30,dpd_31_60,dpd_61_90,dpd_90_plus\nC0302,Harbor Retail Group LP,Retail,4890000,2175000,78,30,4978084,0,0,0,0\nC0607,Elm Networks LLC,Telecom,5000000,3315000,88,46,4938093,0,0,0,0\nC0386,Bluewater Trading Inc,Wholesale Distribution,5000000,2355000,75,10,2924676,697191,0,0,0\nC1498,Crescent Data Labs LLC,Software & IT Services,3720000,1405000,77,16,3046670,521598,0,0,0\nC0534,Lakeshore Data Labs Corp,Software & IT Services,5000000,1665000,72,10,2805765,242855,0,0,0\nC0800,Vantage Trading Inc,Wholesale Distribution,2270000,1215000,78,14,2720921,0,0,0,0\nC1473,Northgate Logistics Corp,Wholesale Distribution,3070000,1660000,70,6,1592172,950380,0,0,0\nC0915,Stonebridge Home Goods Corp,Retail,5000000,2765000,86,34,2495390,0,0,0,0\nC1183,Quarry Communications Inc,Telecom,5000000,450000,55,9,2034888,417334,0,0,0\nC1219,Oakridge Energy LLC,Energy & Gas,3890000,1410000,67,2,2161131,265623,0,0,0\nC1235,Coastal Networks LLC,Telecom,3010000,1150000,68,18,2413448,0,0,0,0\nC1010,Elm Electronics LLC,Retail,2110000,1170000,73,2,1716988,680891,0,0,0\nC0468,Tidewater Technologies LP,Software & IT Services,5000000,2250000,76,18,2346550,0,0,0,0\nC0086,Clearwater Diagnostics Inc,Healthcare,4280000,2405000,70,7,2117173,0,0,0,0\nC0636,Crescent Power Services LP,Energy & Gas,2285000,610000,70,69,1969263,0,0,0,0\nC0032,Sterling Connect LP,Telecom,5000000,2490000,67,36,1294613,674207,0,0,0\nC1318,Summit Cloud LLC,Software & IT Services,3425000,2355000,100,37,1963379,0,0,0,0\nC1379,Granite Development Inc,Construction & Builders,3210000,145000,50,10,1304382,566842,90195,0,0\nC1324,Vantage Software Corp,Software & IT Services,3635000,2130000,81,15,1778350,116152,0,0,0\nC0516,Cedar Networks LLC,Telecom,2390000,1370000,90,14,1880038,0,0,0,0\nC0066,Meridian Communications Corp,Telecom,3230000,2160000,91,10,1541298,338195,0,0,0\nC1035,Elm Development LP,Construction & Builders,4660000,2285000,65,47,1673036,180950,0,0,0\nC0276,Bluewater Development LP,Construction & Builders,2320000,1095000,77,12,793496,1047254,0,0,0\nC1491,Clearwater Trading Corp,Wholesale Distribution,5000000,3770000,83,18,1592219,227471,0,0,0\nC0841,Frontier Health Inc,Healthcare,2170000,795000,67,5,787734,678444,304276,0,0\nC1015,Union Electronics LLC,Retail,1760000,1000000,66,18,1752216,0,0,0,0\nC0842,Northgate Trading LP,Wholesale Distribution,3655000,1885000,82,6,799582,782441,0,0,0\nC0650,Liberty Care Partners Corp,Healthcare,2880000,2075000,96,15,1563825,0,0,0,0\nC1009,Copperline Technologies Inc,Software & IT Services,4245000,3425000,81,44,1145800,375570,0,0,0\nC1017,Crescent Cloud Inc,Software & IT Services,3825000,2770000,100,6,1476623,0,0,0,0\nC0779,Redline Development Corp,Construction & Builders,3620000,980000,61,7,696760,770643,0,0,0\nC1229,Bluewater Wholesale LLC,Wholesale Distribution,3610000,980000,74,34,1393893,0,0,0,0\nC0917,Tidewater Outlets LP,Retail,2230000,445000,56,6,1257736,89156,0,0,0\nC0924,Tidewater Health LP,Healthcare,4355000,2695000,82,20,1163988,171681,0,0,0\nC0596,Meridian Telecom LLC,Telecom,2200000,865000,69,20,1082059,246255,0,0,0\nC0312,Mosaic Energy LP,Energy & Gas,2605000,2015000,84,17,1325713,0,0,0,0\nC1145,Prairie Wireless Corp,Telecom,4430000,1130000,73,24,1321061,0,0,0,0\nC1392,Tidewater Telecom Corp,Telecom,5000000,2325000,72,15,1117000,195675,0,0,0\nC0227,Copperline Distribution Corp,Wholesale Distribution,2325000,1345000,82,72,1312048,0,0,0,0\nC0769,Prairie Networks Inc,Telecom,2430000,660000,79,9,1291059,0,0,0,0\nC0726,Crescent Home Goods Inc,Retail,850000,480000,65,5,243501,1025992,0,0,0\nC0765,Mosaic Diagnostics Corp,Healthcare,3140000,1530000,71,7,0,0,0,0,1246433\nC0437,Pioneer Homes LLC,Construction & Builders,5000000,2990000,76,23,905889,340138,0,0,0\nC1057,Redline Distribution LP,Wholesale Distribution,5000000,1710000,77,6,520451,701389,0,0,0\nC1429,Highpoint Development LLC,Construction & Builders,5000000,2365000,72,25,1208880,0,0,0,0\nC1221,Meridian Diagnostics LLC,Healthcare,1395000,370000,77,15,1198705,0,0,0,0\nC1405,Union Diagnostics Corp,Healthcare,1700000,1500000,100,19,1187033,0,0,0,0\nC1157,Bayside Health Inc,Healthcare,5000000,3745000,90,37,1171070,0,0,0,0\nC0222,Oakridge Development LP,Construction & Builders,1630000,680000,73,40,1159379,0,0,0,0\nC0239,Sterling Distribution Inc,Wholesale Distribution,1190000,905000,87,41,1147288,0,0,0,0\nC0767,Sterling Homes LLC,Construction & Builders,4385000,0,44,24,466208,651017,0,0,0\nC0205,Falcon Care Partners LP,Healthcare,3570000,2955000,88,13,1098325,0,0,0,0\nC0348,Stonebridge Cloud LP,Software & IT Services,4790000,3370000,89,26,1097513,0,0,0,0\nC0682,Keystone Builders Corp,Construction & Builders,1410000,1000000,83,44,1043406,0,0,0,0\nC0051,Bluewater Cloud LP,Software & IT Services,2725000,1390000,91,8,1038388,0,0,0,0\nC0204,Atlas Supply Co Inc,Wholesale Distribution,930000,580000,83,20,1035744,0,0,0,0\nC0247,Beacon Supply Co Inc,Wholesale Distribution,2160000,1020000,69,24,900136,114931,0,0,0\nC0411,Cedar Development LP,Construction & Builders,1260000,750000,85,10,971640,0,0,0,0\nC0941,Meridian Stores Inc,Retail,1280000,480000,78,16,910981,58444,0,0,0\nC0770,Liberty Systems LP,Software & IT Services,770000,565000,99,21,955340,0,0,0,0\nC0796,Bayside Supply Co Corp,Wholesale Distribution,1865000,1180000,87,9,872996,72967,0,0,0\nC1269,Liberty Retail Group Corp,Retail,3800000,3150000,92,12,942100,0,0,0,0\nC1401,Crescent Supply Co LLC,Wholesale Distribution,1105000,730000,93,24,924205,0,0,0,0\nC1300,Crescent Midstream LLC,Energy & Gas,1875000,880000,70,14,772222,141470,0,0,0\nC0321,Bluewater Logistics LLC,Wholesale Distribution,2005000,1645000,85,18,908601,0,0,0,0\nC0193,Atlas Technologies Inc,Software & IT Services,2170000,1100000,90,6,900101,0,0,0,0\nC0084,Ironwood Stores Inc,Retail,2040000,1805000,87,18,898346,0,0,0,0\nC0330,Riverbend Technologies Corp,Software & IT Services,1540000,1265000,96,55,686333,195652,0,0,0\nC0872,Meridian Midstream Inc,Energy & Gas,1020000,595000,74,29,873334,0,0,0,0\nC0998,Clearwater Distribution LP,Wholesale Distribution,2865000,1505000,95,19,840402,0,0,0,0\nC0007,Oakridge Data Labs Corp,Software & IT Services,1030000,835000,93,28,828128,0,0,0,0\nC0071,Silverline Electronics Inc,Retail,1755000,500000,61,8,595885,204901,0,0,0\nC0899,Elm Logistics Corp,Wholesale Distribution,1190000,640000,72,24,614155,175895,0,0,0\nC0727,Crescent Communications Corp,Telecom,1270000,1090000,92,11,789419,0,0,0,0\nC0773,Apex Homes LP,Construction & Builders,2250000,1050000,66,15,784836,0,0,0,0\nC0561,Beacon Retail Group LLC,Retail,1150000,620000,65,18,520082,225612,0,0,0\nC0976,Atlas Supply Co Corp,Wholesale Distribution,1030000,760000,83,45,631799,103645,0,0,0\nC0185,Atlas Wholesale Inc,Wholesale Distribution,3675000,270000,62,11,441870,280125,0,0,0\nC1295,Riverbend Data Labs LP,Software & IT Services,835000,490000,90,32,721828,0,0,0,0\nC0963,Riverbend Homes LP,Construction & Builders,650000,170000,63,50,578956,122633,0,0,0\nC1450,Pioneer Homes Inc,Construction & Builders,665000,175000,64,47,631863,68629,0,0,0\nC0199,Summit Homes LLC,Construction & Builders,545000,385000,86,14,685654,0,0,0,0\nC0694,Oakridge Systems Inc,Software & IT Services,1530000,1280000,87,11,684909,0,0,0,0\nC0004,Copperline Midstream Inc,Energy & Gas,945000,695000,82,26,684828,0,0,0,0\nC0961,Crescent Communications Inc,Telecom,2210000,1940000,89,7,672569,0,0,0,0\nC1446,Cobalt Clinics Corp,Healthcare,1275000,675000,89,20,409425,235209,0,0,0\nC0298,Liberty Systems Corp,Software & IT Services,820000,460000,90,18,392353,251613,0,0,0\nC0999,Crescent Networks Inc,Telecom,5000000,2535000,68,4,642543,0,0,0,0\nC1283,Meridian Home Goods LP,Retail,910000,0,49,12,517588,114315,0,0,0\nC0690,Beacon Electronics Inc,Retail,655000,210000,76,36,458551,171757,0,0,0\nC0705,Cobalt Trading LLC,Wholesale Distribution,2220000,1785000,80,20,477039,152913,0,0,0\nC1084,Bayside Builders Corp,Construction & Builders,1230000,355000,62,9,477769,149359,0,0,0\nC1423,Granite Energy Inc,Energy & Gas,1970000,845000,76,4,626961,0,0,0,0\nC0274,Pioneer Communications Inc,Telecom,1015000,730000,100,42,621195,0,0,0,0\nC1398,Falcon Construction LP,Construction & Builders,800000,205000,76,35,375654,205677,36991,0,0\nC1011,Crescent Trading LP,Wholesale Distribution,1735000,1505000,81,24,606935,0,0,0,0\nC0256,Coastal Fuels Inc,Energy & Gas,1045000,480000,77,5,409120,196202,0,0,0\nC1089,Keystone Clinics LP,Healthcare,1320000,700000,74,20,592831,0,0,0,0\nC0210,Stonebridge Clinics Inc,Healthcare,5000000,3445000,83,16,0,572736,0,0,0\nC0203,Summit Wholesale Inc,Wholesale Distribution,1015000,540000,81,24,572006,0,0,0,0\nC0135,Quarry Contracting Inc,Construction & Builders,1400000,1250000,96,26,557010,0,0,0,0\nC0840,Atlas Energy Corp,Energy & Gas,1120000,385000,68,50,415337,135348,0,0,0\nC0439,Cobalt Midstream Inc,Energy & Gas,5000000,2465000,74,15,548114,0,0,0,0\nC1143,Sterling Data Labs Inc,Software & IT Services,1240000,660000,88,11,547321,0,0,0,0\nC1443,Copperline Networks LLC,Telecom,1450000,755000,78,22,437961,105471,0,0,0\nC0366,Horizon Distribution Inc,Wholesale Distribution,1030000,585000,84,37,534422,0,0,0,0\nC1007,Ironwood Logistics LP,Wholesale Distribution,1120000,575000,81,14,529727,0,0,0,0\nC1091,Falcon Communications Inc,Telecom,2390000,825000,75,75,522751,0,0,0,0\nC1386,Prairie Gas Partners Corp,Energy & Gas,560000,345000,80,18,515116,0,0,0,0\nC1310,Evergreen Distribution Corp,Wholesale Distribution,1895000,1100000,78,24,348027,156338,0,0,0\nC1172,Evergreen Supply Co LLC,Wholesale Distribution,2220000,1200000,85,8,503199,0,0,0,0\nC0100,Crescent Telecom Inc,Telecom,745000,300000,76,37,461798,40962,0,0,0\nC1158,Frontier Supply Co Corp,Wholesale Distribution,1375000,965000,81,27,163731,328447,0,0,0\nC0198,Vantage Medical Supply Corp,Healthcare,750000,385000,75,22,434560,52769,0,0,0\nC0109,Quarry Logistics LLC,Wholesale Distribution,1050000,505000,69,14,466797,0,0,0,0\nC0364,Keystone Diagnostics LP,Healthcare,585000,345000,87,17,465625,0,0,0,0\nC0383,Meridian Retail Group LLC,Retail,685000,530000,86,63,464810,0,0,0,0\nC0255,Northgate Electronics LLC,Retail,1110000,975000,86,39,463317,0,0,0,0\nC0390,Elm Home Goods LP,Retail,1805000,695000,73,12,333994,124307,0,0,0\nC1200,Oakridge Retail Group LLC,Retail,855000,235000,63,3,262392,145041,50706,0,0\nC0810,Crescent Connect Inc,Telecom,4735000,2630000,85,12,450551,0,0,0,0\nC0763,Westfield Wholesale Corp,Wholesale Distribution,1155000,640000,96,3,377878,71236,0,0,0\nC0192,Crescent Connect LP,Telecom,1010000,540000,69,12,446688,0,0,0,0\nC0124,Summit Telecom LP,Telecom,1060000,565000,66,3,438766,0,0,0,0\nC1336,Meridian Development LLC,Construction & Builders,1675000,1160000,91,4,436956,0,0,0,0\nC0082,Meridian Development LP,Construction & Builders,1175000,795000,94,49,390467,39989,0,0,0\nC0875,Copperline Midstream LP,Energy & Gas,1450000,660000,78,17,425871,0,0,0,0\nC0604,Coastal Trading LLC,Wholesale Distribution,945000,655000,94,38,424617,0,0,0,0\nC1396,Apex Supply Co LP,Wholesale Distribution,1025000,730000,86,49,384730,33118,0,0,0\nC1100,Westfield Homes LP,Construction & Builders,1310000,680000,67,21,274749,139971,0,0,0\nC0977,Harbor Technologies LP,Software & IT Services,1120000,785000,100,12,344379,58154,0,0,0\nC0114,Cedar Systems Corp,Software & IT Services,1065000,565000,100,19,401704,0,0,0,0\nC0860,Westfield Cloud Inc,Software & IT Services,280000,170000,81,23,305986,94269,0,0,0\nC0742,Silverline Trading Corp,Wholesale Distribution,975000,440000,73,24,318669,74261,0,0,0\nC0598,Atlas Development Inc,Construction & Builders,1610000,0,48,22,0,0,0,0,392076\nC1001,Atlas Power Services LP,Energy & Gas,1140000,590000,74,4,0,0,0,155301,232105\nC0993,Keystone Contracting LP,Construction & Builders,585000,0,45,8,286203,97301,0,0,0\nC0313,Oakridge Trading LP,Wholesale Distribution,785000,140000,61,22,382341,0,0,0,0\nC0271,Keystone Supply Co Inc,Wholesale Distribution,1055000,325000,69,30,167127,214427,0,0,0\nC0104,Granite Data Labs LLC,Software & IT Services,615000,425000,88,15,359733,17383,0,0,0\nC1263,Highpoint Supply Co LLC,Wholesale Distribution,700000,385000,78,17,317948,58775,0,0,0\nC0723,Meridian Communications LP,Telecom,675000,390000,87,40,376186,0,0,0,0\nC1058,Elm Energy Inc,Energy & Gas,1100000,505000,77,14,375806,0,0,0,0\nC0583,Horizon Construction LLC,Construction & Builders,1020000,915000,95,32,374270,0,0,0,0\nC0582,Vantage Stores LP,Retail,700000,455000,81,15,158823,214765,0,0,0\nC1137,Silverline Fuels Corp,Energy & Gas,1355000,345000,73,32,372855,0,0,0,0\nC0874,Elm Telecom LLC,Telecom,645000,300000,77,29,372221,0,0,0,0\nC1038,Union Stores Inc,Retail,990000,885000,85,9,368508,0,0,0,0\nC0839,Riverbend Contracting Corp,Construction & Builders,735000,275000,69,12,365607,0,0,0,0\nC0425,Harbor Wireless LLC,Telecom,610000,295000,77,41,361026,0,0,0,0\nC0474,Mosaic Medical Supply LP,Healthcare,3380000,2220000,100,15,355202,0,0,0,0\nC0955,Coastal Communications LP,Telecom,2355000,1965000,87,13,186197,168606,0,0,0\nC1111,Falcon Supply Co Corp,Wholesale Distribution,1485000,415000,75,22,353831,0,0,0,0\nC0152,Mosaic Systems Corp,Software & IT Services,1025000,575000,73,33,348505,0,0,0,0\nC0387,Union Data Labs Inc,Software & IT Services,1385000,750000,73,11,146635,200817,0,0,0\nC1301,Atlas Outlets Corp,Retail,740000,410000,83,6,335653,0,0,0,0\nC0341,Crescent Electronics Corp,Retail,1745000,1225000,88,15,330708,0,0,0,0\nC0161,Northgate Home Goods LLC,Retail,570000,245000,72,33,240845,88900,0,0,0\nC1072,Sterling Power Services Corp,Energy & Gas,530000,190000,74,5,281195,46700,0,0,0\nC1177,Liberty Construction Inc,Construction & Builders,1100000,495000,72,23,327253,0,0,0,0\nC1375,Falcon Distribution LP,Wholesale Distribution,610000,175000,63,47,248998,77072,0,0,0\nC0575,Horizon Networks LLC,Telecom,725000,550000,86,28,282712,30198,0,0,0\nC0527,Meridian Connect Inc,Telecom,370000,135000,76,19,308970,0,0,0,0\nC0088,Summit Systems Corp,Software & IT Services,290000,160000,79,58,300555,0,0,0,0\nC0590,Stonebridge Wholesale Inc,Wholesale Distribution,280000,80000,79,15,275525,24561,0,0,0\nC1411,Lakeshore Development Corp,Construction & Builders,540000,280000,79,6,288350,0,0,0,0\nC1210,Bayside Stores LP,Retail,1590000,500000,79,8,284774,0,0,0,0\nC1419,Bayside Distribution Corp,Wholesale Distribution,880000,445000,99,69,242898,32489,0,0,0\nC0398,Summit Wholesale LP,Wholesale Distribution,900000,365000,72,25,161937,108794,0,0,0\nC1085,Evergreen Communications LLC,Telecom,1435000,435000,75,22,268900,0,0,0,0\nC0768,Summit Wireless LP,Telecom,645000,470000,100,50,210411,57817,0,0,0\nC0648,Cedar Home Goods LLC,Retail,820000,420000,70,10,165183,101030,0,0,0\nC0005,Keystone Wireless LP,Telecom,805000,475000,75,20,67601,116263,0,0,81538\nC0948,Clearwater Health Inc,Healthcare,445000,365000,90,16,233404,30986,0,0,0\nC0141,Cedar Data Labs Inc,Software & IT Services,545000,415000,94,22,0,0,0,0,255287\nC1081,Beacon Logistics LP,Wholesale Distribution,995000,270000,71,5,174127,40874,39995,0,0\nC0449,Ironwood Wholesale LLC,Wholesale Distribution,2370000,1800000,87,16,250339,0,0,0,0\nC0838,Liberty Contracting LP,Construction & Builders,500000,255000,73,31,188079,58366,0,0,0\nC0458,Union Supply Co LP,Wholesale Distribution,275000,245000,100,55,221552,21775,0,0,0\nC0913,Copperline Networks Inc,Telecom,425000,220000,97,27,216791,21920,0,0,0\nC0805,Atlas Telecom Inc,Telecom,495000,440000,86,5,235120,0,0,0,0\nC0834,Frontier Systems Inc,Software & IT Services,1555000,795000,100,7,233113,0,0,0,0\nC0662,Silverline Communications LLC,Telecom,585000,465000,80,2,176898,51841,0,0,0\nC0409,Union Home Goods LP,Retail,1040000,805000,95,29,226554,0,0,0,0\nC0277,Stonebridge Builders LP,Construction & Builders,630000,500000,86,19,224901,0,0,0,0\nC1284,Prairie Electronics Inc,Retail,435000,370000,91,5,133109,84899,0,0,0\nC1314,Bayside Wholesale Inc,Wholesale Distribution,600000,335000,84,5,209981,0,0,0,0\nC1291,Northgate Care Partners Corp,Healthcare,450000,10000,62,2,104884,78274,16914,0,0\nC0599,Liberty Wholesale Corp,Wholesale Distribution,410000,225000,74,73,197627,0,0,0,0\nC1142,Mosaic Communications Inc,Telecom,840000,425000,76,3,197451,0,0,0,0\nC1287,Oakridge Networks Inc,Telecom,525000,285000,78,34,30918,166394,0,0,0\nC0325,Clearwater Outlets Inc,Retail,370000,95000,71,4,147884,47984,0,0,0\nC0296,Summit Energy LP,Energy & Gas,380000,205000,87,12,190861,0,0,0,0\nC0144,Vantage Contracting Inc,Construction & Builders,745000,405000,82,11,186545,0,0,0,0\nC1217,Summit Software Inc,Software & IT Services,350000,165000,73,25,172623,12961,0,0,0\nC0164,Bayside Connect Corp,Telecom,1265000,595000,74,53,91547,88921,0,0,0\nC0175,Riverbend Networks LP,Telecom,3020000,2505000,94,29,178648,0,0,0,0\nC0371,Elm Wireless LP,Telecom,520000,355000,90,6,169363,9269,0,0,0\nC0452,Stonebridge Logistics Inc,Wholesale Distribution,480000,190000,77,35,130979,41168,0,0,0\nC0148,Bayside Trading LP,Wholesale Distribution,175000,110000,95,8,162513,9194,0,0,0\nC0062,Sterling Systems LP,Software & IT Services,530000,385000,83,13,169771,0,0,0,0\nC1191,Pioneer Development Corp,Construction & Builders,185000,130000,82,4,154435,0,0,0,0\nC0623,Oakridge Retail Group Corp,Retail,380000,280000,82,5,153073,0,0,0,0\nC1439,Atlas Power Services Corp,Energy & Gas,610000,425000,98,17,148467,0,0,0,0\nC0930,Union Software LLC,Software & IT Services,835000,400000,71,24,147623,0,0,0,0\nC0734,Horizon Distribution LP,Wholesale Distribution,760000,610000,82,8,40064,105544,0,0,0\nC0154,Coastal Wholesale LLC,Wholesale Distribution,775000,440000,80,45,96126,48410,0,0,0\nC0900,Silverline Development Corp,Construction & Builders,545000,320000,85,8,141023,0,0,0,0\nC1147,Atlas Midstream LLC,Energy & Gas,365000,200000,86,8,140230,0,0,0,0\nC0778,Mosaic Diagnostics LP,Healthcare,1350000,1110000,99,13,136185,0,0,0,0\nC0002,Lakeshore Clinics Corp,Healthcare,530000,275000,77,35,134237,0,0,0,0\nC1162,Meridian Electronics Corp,Retail,410000,135000,75,25,80424,52691,0,0,0\nC0070,Beacon Development LLC,Construction & Builders,185000,65000,67,15,102937,29788,0,0,0\nC1026,Falcon Clinics LP,Healthcare,415000,215000,75,23,105004,27424,0,0,0\nC1178,Westfield Care Partners LLC,Healthcare,485000,340000,83,9,129463,0,0,0,0\nC0326,Bluewater Diagnostics Inc,Healthcare,285000,205000,98,10,103569,17400,0,0,0\nC0191,Sterling Midstream Inc,Energy & Gas,1575000,860000,80,6,120492,0,0,0,0\nC0578,Redline Stores Corp,Retail,295000,255000,80,28,120147,0,0,0,0\nC0499,Keystone Homes LP,Construction & Builders,390000,135000,73,15,23206,95561,0,0,0\nC0823,Tidewater Outlets LLC,Retail,315000,240000,81,5,65497,50619,0,0,0\nC0906,Keystone Midstream Corp,Energy & Gas,200000,155000,82,12,109770,0,0,0,0\nC0809,Meridian Cloud Inc,Software & IT Services,945000,480000,94,51,107526,0,0,0,0\nC0918,Evergreen Diagnostics LP,Healthcare,185000,140000,94,29,80843,26604,0,0,0\nC1329,Cobalt Development Inc,Construction & Builders,390000,260000,91,15,87275,16376,0,0,0\nC1313,Mosaic Supply Co LLC,Wholesale Distribution,245000,45000,64,13,82987,19280,0,0,0\nC0361,Clearwater Retail Group LP,Retail,625000,455000,93,31,101326,0,0,0,0\nC1127,Liberty Development Inc,Construction & Builders,370000,145000,65,14,53712,44598,0,0,0\nC0489,Prairie Development LLC,Construction & Builders,410000,150000,76,21,0,0,0,0,95827\nC0327,Liberty Home Goods Inc,Retail,150000,90000,93,5,72423,20472,0,0,0\nC1273,Frontier Midstream Inc,Energy & Gas,365000,210000,81,12,92651,0,0,0,0\nC1264,Summit Power Services LLC,Energy & Gas,470000,245000,83,38,90661,0,0,0,0\nC0482,Bluewater Contracting LLC,Construction & Builders,980000,880000,80,18,84691,0,0,0,0\nC1377,Beacon Stores Corp,Retail,185000,115000,86,21,82149,0,0,0,0\nC0652,Elm Midstream Inc,Energy & Gas,230000,145000,86,53,81940,0,0,0,0\nC0908,Atlas Care Partners LP,Healthcare,250000,130000,79,26,76728,0,0,0,0\nC1253,Union Systems LP,Software & IT Services,555000,200000,77,2,75126,0,0,0,0\nC0369,Horizon Stores Inc,Retail,160000,85000,87,13,73535,0,0,0,0\nC1309,Bayside Gas Partners LLC,Energy & Gas,170000,45000,52,38,31664,32099,9087,0,0\nC0017,Sterling Electronics LP,Retail,440000,290000,90,23,56576,16196,0,0,0\nC1334,Stonebridge Connect LLC,Telecom,345000,290000,99,19,72608,0,0,0,0\nC0919,Atlas Builders LP,Construction & Builders,300000,0,47,18,0,0,0,0,70942\nC1437,Union Supply Co Inc,Wholesale Distribution,305000,185000,91,36,57573,0,0,0,0\nC0236,Falcon Logistics LP,Wholesale Distribution,125000,110000,82,11,45677,0,0,0,0\nC0337,Horizon Contracting LLC,Construction & Builders,675000,315000,72,34,42416,0,0,0,0\nC0541,Silverline Retail Group Inc,Retail,295000,220000,100,13,42125,0,0,0,0\nC0526,Copperline Retail Group Corp,Retail,185000,75000,76,30,37156,0,0,0,0\nC0736,Apex Care Partners LP,Healthcare,185000,95000,77,20,36246,0,0,0,0\nC0851,Liberty Diagnostics LP,Healthcare,55000,35000,100,24,31442,4411,0,0,0\nC1222,Cedar Builders LLC,Construction & Builders,235000,40000,64,20,0,0,0,18395,0\nC0352,Vantage Gas Partners Inc,Energy & Gas,100000,80000,100,25,12385,0,0,0,0\n";
+const TEMPLATE = "customer_id,customer_name,sector,credit_limit,insured_limit,bureau_score,years_in_business,current,dpd_1_30,dpd_31_60,dpd_61_90,dpd_90_plus";
+const CUTS = [0.005,0.01,0.02,0.04,0.08,0.15,0.30];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = v => { const a = Math.abs(v); const s = v < 0 ? '-' : '';
+  return a >= 1e9 ? s+'$'+(a/1e9).toFixed(2)+'B' : a >= 1e6 ? s+'$'+(a/1e6).toFixed(1)+'M' : a >= 1e3 ? s+'$'+Math.round(a/1e3)+'K' : s+'$'+Math.round(a); };
+const pct = (v, d=1) => (100*v).toFixed(d)+'%';
+const ACTIONS = ['Increase','Maintain','Decrease (small)','Decrease (large)','Order hold'];
+let raw = [], rows = [], shown = 60, sortK = 'elNet', sortD = -1, defaulted = [];
+
+function parseCSV(text){
+  const out = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++){ const c = text[i];
+    if (q){ if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === ','){ row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r'){ if (c === '\r' && text[i+1] === '\n') i++; row.push(f); f = ''; if (row.some(x => x.trim() !== '')) out.push(row); row = []; }
+    else f += c; }
+  row.push(f); if (row.some(x => x.trim() !== '')) out.push(row);
+  return out;
+}
+const ALIAS = {customer_id:['customer_id','id','customer','account','account_id'],customer_name:['customer_name','name','customer name','account_name'],
+  sector:['sector','industry','segment'],credit_limit:['credit_limit','limit','credit limit'],insured_limit:['insured_limit','insurance_limit','insured','cover'],
+  bureau_score:['bureau_score','paydex','score','bureau'],years_in_business:['years_in_business','years','yib'],
+  current:['current','not_due','current_amt'],dpd_1_30:['dpd_1_30','1-30','1_30','days_1_30'],dpd_31_60:['dpd_31_60','31-60','31_60','days_31_60'],
+  dpd_61_90:['dpd_61_90','61-90','61_90','days_61_90'],dpd_90_plus:['dpd_90_plus','90+','over_90','91+','dpd_90']};
+const REQ = ['customer_id','customer_name','credit_limit','current','dpd_1_30','dpd_31_60','dpd_61_90','dpd_90_plus'];
+const num = v => { const x = parseFloat(String(v ?? '').replace(/[$,\s]/g,'')); return isFinite(x) ? x : NaN; };
+
+function load(text, label){
+  const t = parseCSV(text); if (t.length < 2) return say('That file has no data rows.', true);
+  const head = t[0].map(h => h.trim().toLowerCase()); const idx = {};
+  for (const [k, al] of Object.entries(ALIAS)) idx[k] = head.findIndex(h => al.includes(h));
+  const miss = REQ.filter(k => idx[k] < 0);
+  if (miss.length) return say('Missing required columns: ' + miss.join(', ') + '. Use "Copy template" for the expected layout.', true);
+  let skipped = 0; const r = [];
+  for (const line of t.slice(1)){
+    const g = k => idx[k] >= 0 ? line[idx[k]] : undefined;
+    const o = { id: (g('customer_id')||'').trim(), name: (g('customer_name')||'').trim(), sector: (g('sector')||'Unassigned').trim() || 'Unassigned',
+      limit: num(g('credit_limit')), insured: num(g('insured_limit')), bureau: num(g('bureau_score')), years: num(g('years_in_business')),
+      b: ['current','dpd_1_30','dpd_31_60','dpd_61_90','dpd_90_plus'].map(k => num(g(k)) || 0) };
+    if (!o.id || !(o.limit > 0)){ skipped++; continue; }
+    o.assumed = []; if (!isFinite(o.bureau)){ o.bureau = MODEL.mean.bureau_score; o.assumed.push('bureau score'); }
+    if (!isFinite(o.years)){ o.years = MODEL.mean.years_in_business; o.assumed.push('years in business'); }
+    if (!isFinite(o.insured)){ o.insured = 0; o.assumed.push('insured limit (treated as none)'); }
+    r.push(o);
+  }
+  if (!r.length) return say('No usable rows. Each row needs a customer_id and a positive credit_limit.', true);
+  raw = r; shown = 60;
+  say(`${label}: ${r.length.toLocaleString()} customers loaded` + (skipped ? `, ${skipped} rows skipped (no id or limit)` : '') + '.');
+  run();
+}
+function say(t, err){ const m = $('msg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); }
+
+function P(){ const v = id => parseFloat($(id).value);
+  return { lgd: v('p_lgd')/100, ind: v('p_ind')/100, mult: v('p_mult') || 1, ig: +$('p_ig').value, iu: v('p_iu')/100, inc: v('p_inc')/100, c1: v('p_c1')/100, c2: v('p_c2')/100 }; }
+
+function score(o, p){
+  const open = o.b.reduce((a,c) => a+c, 0);
+  const f = { bureau_score: o.bureau, years_in_business: o.years,
+    pastDuePct: open > 0 ? (open - o.b[0])/open : 0, over30: open > 0 ? (o.b[2]+o.b[3])/open : 0, util: open/o.limit };
+  const x = { bureau_score: f.bureau_score, years_in_business: f.years_in_business, pct_past_due: f.pastDuePct, pct_over_30: f.over30, utilization: f.util };
+  let z = MODEL.intercept; const contrib = {};
+  for (const k in MODEL.coef){ z += MODEL.coef[k]*x[k]; contrib[k] = MODEL.coef[k]*(x[k] - MODEL.mean[k]); }
+  const pd6 = 1/(1+Math.exp(-z)); let pd = Math.min(1, (1 - (1-pd6)**2) * p.mult);
+  const isD = o.b[4] > 0; if (isD) pd = 1;
+  let grade = 'D'; if (!isD){ grade = String(CUTS.findIndex(c => pd < c) + 1 || 8); }
+  const gn = isD ? 9 : +grade;
+  const insuredEad = Math.min(open, o.insured);
+  const elGross = pd*p.lgd*open, elNet = elGross - pd*p.lgd*insuredEad*p.ind;
+  let action = 'Maintain', factor = 1;
+  if (isD){ action = 'Order hold'; factor = 0; }
+  else if (gn >= 7 || o.b[3] > 0){ action = 'Decrease (large)'; factor = 1 - p.c2; }
+  else if (gn === 6){ action = 'Decrease (small)'; factor = 1 - p.c1; }
+  else if (gn <= p.ig && f.util > p.iu && o.b[2] + o.b[3] === 0){ action = 'Increase'; factor = 1 + p.inc; }
+  let newLimit = Math.round(o.limit*factor/1000)*1000;
+  if (action.startsWith('Decrease')) newLimit = Math.min(o.limit, Math.max(newLimit, Math.round(o.b[0]/1000)*1000));
+  const alerts = [];
+  if (open > o.limit) alerts.push('Over limit');
+  if (o.insured > 0 && open - o.insured > Math.max(100000, 0.25*open)) alerts.push('Uninsured excess');
+  if (o.insured <= 0 && open > 0) alerts.push('No insurance cover');
+  return { ...o, open, ...f, pd, grade, gn, insuredEad, elGross, elNet, action, newLimit, change: newLimit - o.limit, alerts: alerts.join(', '), alertList: alerts, contrib };
+}
+
+function run(){
+  const p = P(); rows = raw.map(o => score(o, p));
+  const T = rows.reduce((a,r) => (a.open += r.open, a.pd += r.open - r.b[0], a.d90 += r.b[4], a.g += r.elGross, a.n += r.elNet, a), {open:0,pd:0,d90:0,g:0,n:0});
+  const watch = rows.filter(r => r.action === 'Decrease (large)' || r.action === 'Order hold');
+  const K = [[money(T.open),'Open receivables'],[pct(T.pd/T.open),'Past due'],[pct(T.d90/T.open),'90+ days past due',1],
+    [money(T.g),'12-month EL, gross'],[money(T.n),'EL net of insurance',1],[String(watch.length),'Watchlist accounts',1]];
+  $('kpis').innerHTML = K.map(k => `<div class="kpi"><b${k[2]?' class="r"':''}>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+  const G = ['1','2','3','4','5','6','7','8','D'].map(g => { const s = rows.filter(r => r.grade === g);
+    return { g, ead: s.reduce((a,r) => a+r.open, 0), pd: s.length ? s.reduce((a,r) => a+r.pd, 0)/s.length : 0, n: s.length }; });
+  const mx = Math.max(...G.map(x => x.ead), 1);
+  $('bars').innerHTML = G.map(x => `<div class="br"><span class="g${x.g==='D'||x.g>='7'?' r':''}">${x.g}</span><div class="t"><div class="f${x.g==='D'||x.g>='7'?' r':''}" style="width:${(100*x.ead/mx).toFixed(1)}%"></div></div><span class="v">${money(x.ead)} · ${x.n ? pct(x.pd) : '-'}</span></div>`).join('');
+  $('acts').innerHTML = ACTIONS.map(a => { const s = rows.filter(r => r.action === a); const ch = s.reduce((t,r) => t+r.change, 0);
+    const red = a === 'Order hold' || a === 'Decrease (large)';
+    return `<div class="act"><span><i class="dot" style="${red?'background:var(--red)':''}"></i>${esc(a)}</span><span class="n">${s.length} accts</span><span class="m">${ch>0?'+':''}${money(ch)}</span></div>`; }).join('')
+    + `<p class="note">Right column: total limit change. Cuts never go below the not-yet-due balance.</p>`;
+  const fa = $('fa'), keep = fa.value; fa.innerHTML = '<option value="">All decisions</option>' + ACTIONS.map(a => `<option${a===keep?' selected':''}>${esc(a)}</option>`).join('');
+  table();
+}
+
+function view(){
+  const q = $('q').value.trim().toLowerCase(), fa = $('fa').value, ff = $('ff').value;
+  return rows.filter(r => (!q || (r.name+' '+r.sector+' '+r.id).toLowerCase().includes(q)) && (!fa || r.action === fa) && (!ff || r.alertList.includes(ff)))
+    .sort((a,b) => { const k = sortK === 'grade' ? 'gn' : sortK; const x = a[k], y = b[k]; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sortD; });
+}
+function table(){
+  const v = view();
+  $('tb').innerHTML = v.slice(0, shown).map((r,i) => { const red = r.gn >= 7;
+    return `<tr tabindex="0" data-id="${esc(r.id)}"><td><b>${esc(r.name)}</b><br><span class="note">${esc(r.id)} · ${esc(r.sector)}</span></td>
+    <td class="g${red?' r':''}">${esc(r.grade)}</td><td class="n">${pct(r.pd)}</td><td class="n">${money(r.open)}</td><td class="n">${pct(r.pastDuePct,0)}</td>
+    <td class="n">${pct(r.util,0)}</td><td class="n">${money(r.elNet)}</td><td>${esc(r.action)}</td><td class="n">${money(r.newLimit)}</td>
+    <td>${r.alertList.map(a => `<span class="tag${a!=='Over limit'?'':' r'}">${esc(a)}</span>`).join('')}</td></tr>`; }).join('');
+  $('cnt').textContent = `Showing ${Math.min(shown, v.length)} of ${v.length} customers. Select a row for its credit memo.`;
+  $('more').hidden = shown >= v.length;
+}
+
+const LBL = { bureau_score:'Bureau score', years_in_business:'Years in business', pct_past_due:'Past-due share', pct_over_30:'Share over 30 days', utilization:'Limit utilization' };
+function driverText(r, k, c){
+  const val = { bureau_score: r.bureau.toFixed(0), years_in_business: r.years.toFixed(0)+' yrs', pct_past_due: pct(r.pastDuePct,0), pct_over_30: pct(r.over30,0), utilization: pct(r.util,0) }[k];
+  const avg = { bureau_score: MODEL.mean.bureau_score.toFixed(0), years_in_business: MODEL.mean.years_in_business.toFixed(0)+' yrs', pct_past_due: pct(MODEL.mean.pct_past_due,0), pct_over_30: pct(MODEL.mean.pct_over_30,1), utilization: pct(MODEL.mean.utilization,0) }[k];
+  return `${LBL[k]} of ${val} vs book average ${avg} ${c > 0 ? 'raises' : 'lowers'} risk.`;
+}
+function memo(r){
+  const p = P(); const d = new Date(); const today = d.toLocaleDateString('en-US', {year:'numeric', month:'short', day:'numeric'});
+  const drivers = Object.entries(r.contrib).sort((a,b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0,3);
+  const cover = r.open > 0 ? r.insuredEad/r.open : 0;
+  const steps = { 'Order hold': ['Stop new shipments and release no held orders.','Refer the account to collections with a 10-day demand letter.','File a notice of overdue account with the credit insurer within the policy deadline.','Review for a specific reserve against the 90+ balance.'],
+    'Decrease (large)': ['Reduce the limit now and hold orders beyond the new limit.','Request interim financials and an updated bureau report.','Review again within 30 days.'],
+    'Decrease (small)': ['Reduce the limit at the next order cycle.','Monitor weekly aging until the grade improves.'],
+    'Increase': ['Confirm with current financial statements before release.','Ask the insurer to raise the buyer limit in line with the new credit limit.'],
+    'Maintain': ['No change. Review at the next scheduled cycle.'] }[r.action];
+  if (r.alertList.includes('Uninsured excess') && r.action !== 'Order hold') steps.push(`Request extra insurer cover or reduce the ${money(r.open - r.insured)} uninsured excess.`);
+  const red = r.gn >= 7;
+  return `<p class="note">Credit review memo · ${esc(today)}</p><h3>${esc(r.name)}</h3><p class="note">${esc(r.id)} · ${esc(r.sector)}</p>
+  <div class="rec${red?' r':''}">Recommendation: ${esc(r.action)}. Limit ${money(r.limit)} → ${money(r.newLimit)}.</div>
+  <h4>Risk assessment</h4><p>Risk grade <b>${esc(r.grade)}</b>, 12-month probability of default ${pct(r.pd)}${r.grade==='D'?' (balance 90+ days past due; treated as defaulted)':''}. Expected loss is ${money(r.elGross)} gross and ${money(r.elNet)} net of insurance at ${pct(p.lgd,0)} LGD.</p>
+  <h4>Exposure</h4><ul><li>Open AR ${money(r.open)} against a ${money(r.limit)} limit (${pct(r.util,0)} utilized).</li>
+  <li>Aging: current ${money(r.b[0])}, 1-30 ${money(r.b[1])}, 31-60 ${money(r.b[2])}, 61-90 ${money(r.b[3])}, 90+ ${money(r.b[4])}.</li>
+  <li>Insurance: buyer limit ${money(r.insured)} covers ${pct(cover,0)} of exposure${r.open>r.insured?`, leaving ${money(r.open - Math.max(r.insured,0))} uninsured`:''}.</li></ul>
+  <h4>Key risk drivers</h4><ul>${drivers.map(([k,c]) => `<li>${esc(driverText(r,k,c))}</li>`).join('')}</ul>
+  <h4>Next steps</h4><ul>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+  ${r.assumed.length ? `<p class="note">Not in upload, assumed: ${esc(r.assumed.join(', '))}.</p>` : ''}
+  <p class="note">Model output for analyst review. Final decision rests with the credit approver.</p>`;
+}
+function openMemo(id){ const r = rows.find(x => x.id === id); if (!r) return; $('memo').innerHTML = memo(r);
+  try { $('dlg').showModal(); } catch(e){ $('dlg').setAttribute('open',''); } }
+
+function csv(){
+  const h = ['customer_id','customer_name','sector','risk_grade','pd_12m','open_ar','pct_past_due','utilization','el_gross','el_net','current_limit','decision','new_limit','limit_change','alerts'];
+  const q = v => { const s = String(v); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
+  return [h.join(',')].concat(view().map(r => [r.id,r.name,r.sector,r.grade,r.pd.toFixed(4),Math.round(r.open),r.pastDuePct.toFixed(3),r.util.toFixed(3),Math.round(r.elGross),Math.round(r.elNet),r.limit,r.action,r.newLimit,r.change,r.alerts].map(q).join(','))).join('\n');
+}
+async function copy(text, btn){ const t = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+  catch(e){ btn.textContent = 'Copy blocked'; }
+  setTimeout(() => btn.textContent = t, 1600); }
+
+$('file').addEventListener('change', e => { const f = e.target.files[0]; if (f) f.text().then(t => load(t, f.name)); });
+const dz = $('drop');
+['dragenter','dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('on'); }));
+['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('on'); }));
+dz.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) f.text().then(t => load(t, f.name)); });
+$('sample').addEventListener('click', () => load(SAMPLE, 'Sample book (synthetic)'));
+$('tpl').addEventListener('click', e => copy(TEMPLATE + '\n', e.currentTarget));
+$('pol').addEventListener('input', () => run());
+['q','fa','ff'].forEach(id => $(id).addEventListener('input', () => { shown = 60; table(); }));
+$('more').addEventListener('click', () => { shown += 60; table(); });
+document.querySelector('#tbl thead').addEventListener('click', e => { const k = e.target.closest('th')?.dataset.k; if (!k) return;
+  sortD = sortK === k ? -sortD : (k === 'name' || k === 'action' ? 1 : -1); sortK = k; table(); });
+$('tb').addEventListener('click', e => { const tr = e.target.closest('tr'); if (tr) openMemo(tr.dataset.id); });
+$('tb').addEventListener('keydown', e => { if (e.key === 'Enter'){ const tr = e.target.closest('tr'); if (tr) openMemo(tr.dataset.id); } });
+$('cls').addEventListener('click', () => $('dlg').close());
+$('cpm').addEventListener('click', e => copy($('memo').innerText, e.currentTarget));
+$('copycsv').addEventListener('click', e => copy(csv(), e.currentTarget));
+$('dl').addEventListener('click', e => { try { const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv()], {type:'text/csv'})); a.download = 'credit_decisions.csv'; document.body.appendChild(a); a.click(); a.remove();
+  } catch(err){ e.currentTarget.textContent = 'Use Copy instead'; } });
+let framed = true; try { framed = window.self !== window.top; } catch(e){}
+if (framed) $('dl').hidden = true;   // file downloads work when hosted directly (e.g. GitHub Pages)
+load(SAMPLE, 'Sample book (synthetic)');
+}
+</script>
+</body>
+</html>
